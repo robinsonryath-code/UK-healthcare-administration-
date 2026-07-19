@@ -84,6 +84,7 @@ components:
       required:
         - id
         - title
+        - category
         - location
         - salary_min
         - salary_max
@@ -97,6 +98,8 @@ components:
         id:
           type: integer
         title:
+          type: string
+        category:
           type: string
         location:
           type: string

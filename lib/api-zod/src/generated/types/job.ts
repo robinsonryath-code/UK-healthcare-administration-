@@ -9,6 +9,7 @@
 export interface Job {
   id: number;
   title: string;
+  category: string;
   location: string;
   salary_min: number;
   salary_max: number;

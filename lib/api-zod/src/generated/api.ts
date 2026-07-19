@@ -23,6 +23,7 @@ export const HealthCheckResponse = zod.object({
 export const ListJobsResponseItem = zod.object({
   "id": zod.number(),
   "title": zod.string(),
+  "category": zod.string(),
   "location": zod.string(),
   "salary_min": zod.number(),
   "salary_max": zod.number(),

@@ -5,6 +5,7 @@ import { z } from "zod/v4";
 export const jobsTable = pgTable("jobs", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
+  category: text("category").notNull().default("Healthcare Assistant"),
   location: text("location").notNull(),
   salary_min: integer("salary_min").notNull(),
   salary_max: integer("salary_max").notNull(),
