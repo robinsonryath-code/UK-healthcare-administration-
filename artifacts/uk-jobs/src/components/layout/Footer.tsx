@@ -27,7 +27,7 @@ export function Footer() {
               <a href="#telegram" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Telegram">
                 <FaTelegram className="w-5 h-5" />
               </a>
-              <a href="#instagram" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Instagram">
+              <a href="https://www.instagram.com/robinsonryath?igsh=ZmVsM295OW9udjgz" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Instagram">
                 <FaInstagram className="w-5 h-5" />
               </a>
               <a href="https://www.facebook.com/photo.php?fbid=122100608984880994&set=a.122100609008880994&type=3&mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Facebook">
