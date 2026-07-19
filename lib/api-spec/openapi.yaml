@@ -3,13 +3,17 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: UK Agency Recruitment API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: jobs
+    description: Job listings
+  - name: applications
+    description: Job applications
 paths:
   /healthz:
     get:
@@ -24,6 +28,47 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /jobs:
+    get:
+      operationId: listJobs
+      tags: [jobs]
+      summary: List all available jobs
+      responses:
+        "200":
+          description: List of jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Job"
+
+  /applications:
+    post:
+      operationId: submitApplication
+      tags: [applications]
+      summary: Submit a job application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationInput"
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +79,113 @@ components:
       required:
         - status
 
+    Job:
+      type: object
+      required:
+        - id
+        - title
+        - location
+        - salary_min
+        - salary_max
+        - hours_per_week
+        - employment_type
+        - visa_sponsorship
+        - description
+        - requirements
+        - created_at
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        location:
+          type: string
+        salary_min:
+          type: integer
+        salary_max:
+          type: integer
+        hours_per_week:
+          type: integer
+        employment_type:
+          type: string
+        visa_sponsorship:
+          type: boolean
+        description:
+          type: string
+        requirements:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+
+    ApplicationInput:
+      type: object
+      required:
+        - full_name
+        - email
+        - phone
+        - nationality
+        - job_id
+        - cover_message
+      properties:
+        full_name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        nationality:
+          type: string
+        job_id:
+          type: integer
+        years_experience:
+          type: ["integer", "null"]
+        cover_message:
+          type: string
+        has_uk_visa:
+          type: boolean
+
+    Application:
+      type: object
+      required:
+        - id
+        - full_name
+        - email
+        - phone
+        - nationality
+        - job_id
+        - cover_message
+        - status
+        - created_at
+      properties:
+        id:
+          type: integer
+        full_name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        nationality:
+          type: string
+        job_id:
+          type: integer
+        years_experience:
+          type: ["integer", "null"]
+        cover_message:
+          type: string
+        has_uk_visa:
+          type: boolean
+        status:
+          type: string
+        created_at:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
