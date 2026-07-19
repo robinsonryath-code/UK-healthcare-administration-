@@ -9,18 +9,16 @@ servers:
     description: Base API path
 tags:
   - name: health
-    description: Health operations
   - name: jobs
-    description: Job listings
   - name: applications
-    description: Job applications
+  - name: media
+  - name: storage
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -69,31 +67,108 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /media:
+    get:
+      operationId: listMedia
+      tags: [media]
+      summary: List all media items
+      responses:
+        "200":
+          description: List of media
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MediaItem"
+    post:
+      operationId: createMedia
+      tags: [media]
+      summary: Save a media item after upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MediaInput"
+      responses:
+        "201":
+          description: Media saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MediaItem"
+
+  /media/{id}:
+    delete:
+      operationId: deleteMedia
+      tags: [media]
+      summary: Delete a media item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResult"
+
+  /storage/uploads/request-url:
+    post:
+      operationId: requestUploadUrl
+      tags: [storage]
+      summary: Request a presigned URL for file upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Presigned URL generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+
+  /storage/objects/{objectPath}:
+    get:
+      operationId: getStorageObject
+      tags: [storage]
+      summary: Serve an uploaded object
+      parameters:
+        - name: objectPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Object content
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
     Job:
       type: object
-      required:
-        - id
-        - title
-        - category
-        - location
-        - salary_min
-        - salary_max
-        - hours_per_week
-        - employment_type
-        - visa_sponsorship
-        - description
-        - requirements
-        - created_at
+      required: [id, title, category, location, salary_min, salary_max, hours_per_week, employment_type, visa_sponsorship, description, requirements, created_at]
       properties:
         id:
           type: integer
@@ -124,13 +199,7 @@ components:
 
     ApplicationInput:
       type: object
-      required:
-        - full_name
-        - email
-        - phone
-        - nationality
-        - job_id
-        - cover_message
+      required: [full_name, email, phone, nationality, job_id, cover_message]
       properties:
         full_name:
           type: string
@@ -151,16 +220,7 @@ components:
 
     Application:
       type: object
-      required:
-        - id
-        - full_name
-        - email
-        - phone
-        - nationality
-        - job_id
-        - cover_message
-        - status
-        - created_at
+      required: [id, full_name, email, phone, nationality, job_id, cover_message, status, created_at]
       properties:
         id:
           type: integer
@@ -185,10 +245,75 @@ components:
         created_at:
           type: string
 
+    MediaItem:
+      type: object
+      required: [id, title, description, media_type, object_path, created_at]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        media_type:
+          type: string
+        object_path:
+          type: string
+        created_at:
+          type: string
+
+    MediaInput:
+      type: object
+      required: [media_type, object_path]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        media_type:
+          type: string
+        object_path:
+          type: string
+
+    DeleteResult:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+        size:
+          type: integer
+        contentType:
+          type: string
+
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+        objectPath:
+          type: string
+        metadata:
+          type: object
+          properties:
+            name:
+              type: string
+            size:
+              type: integer
+            contentType:
+              type: string
+
     ErrorResponse:
       type: object
-      required:
-        - error
+      required: [error]
       properties:
         error:
           type: string

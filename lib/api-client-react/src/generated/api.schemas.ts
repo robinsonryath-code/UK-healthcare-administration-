@@ -51,6 +51,44 @@ export interface Application {
   created_at: string;
 }
 
+export interface MediaItem {
+  id: number;
+  title: string;
+  description: string;
+  media_type: string;
+  object_path: string;
+  created_at: string;
+}
+
+export interface MediaInput {
+  title?: string;
+  description?: string;
+  media_type: string;
+  object_path: string;
+}
+
+export interface DeleteResult {
+  success: boolean;
+}
+
+export interface UploadUrlRequest {
+  name: string;
+  size: number;
+  contentType: string;
+}
+
+export type UploadUrlResponseMetadata = {
+  name?: string;
+  size?: number;
+  contentType?: string;
+};
+
+export interface UploadUrlResponse {
+  uploadURL: string;
+  objectPath: string;
+  metadata?: UploadUrlResponseMetadata;
+}
+
 export interface ErrorResponse {
   error: string;
 }

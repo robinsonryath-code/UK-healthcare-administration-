@@ -8,6 +8,7 @@ export function Navbar() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/jobs", label: "Available Jobs" },
+    { href: "/gallery", label: "Gallery" },
   ];
 
   return (
@@ -21,7 +22,7 @@ export function Navbar() {
             Agency Recruitment
           </span>
         </Link>
-        
+
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link

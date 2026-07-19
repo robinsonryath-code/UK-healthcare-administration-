@@ -9,7 +9,6 @@ import * as zod from 'zod';
 
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -64,5 +63,81 @@ export const SubmitApplicationResponse = zod.object({
   "status": zod.string(),
   "created_at": zod.string()
 })
+
+
+/**
+ * @summary List all media items
+ */
+export const ListMediaResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "media_type": zod.string(),
+  "object_path": zod.string(),
+  "created_at": zod.string()
+})
+export const ListMediaResponse = zod.array(ListMediaResponseItem)
+
+
+/**
+ * @summary Save a media item after upload
+ */
+export const CreateMediaBody = zod.object({
+  "title": zod.string().optional(),
+  "description": zod.string().optional(),
+  "media_type": zod.string(),
+  "object_path": zod.string()
+})
+
+export const CreateMediaResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "media_type": zod.string(),
+  "object_path": zod.string(),
+  "created_at": zod.string()
+})
+
+
+/**
+ * @summary Delete a media item
+ */
+export const DeleteMediaParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeleteMediaResponse = zod.object({
+  "success": zod.boolean()
+})
+
+
+/**
+ * @summary Request a presigned URL for file upload
+ */
+export const RequestUploadUrlBody = zod.object({
+  "name": zod.string(),
+  "size": zod.number(),
+  "contentType": zod.string()
+})
+
+export const RequestUploadUrlResponse = zod.object({
+  "uploadURL": zod.string(),
+  "objectPath": zod.string(),
+  "metadata": zod.object({
+  "name": zod.string().optional(),
+  "size": zod.number().optional(),
+  "contentType": zod.string().optional()
+}).optional()
+})
+
+
+/**
+ * @summary Serve an uploaded object
+ */
+export const GetStorageObjectParams = zod.object({
+  "objectPath": zod.coerce.string()
+})
+
+export const GetStorageObjectResponse = zod.unknown()
 
 

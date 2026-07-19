@@ -8,6 +8,12 @@
 
 export * from './application';
 export * from './applicationInput';
+export * from './deleteResult';
 export * from './errorResponse';
 export * from './healthStatus';
 export * from './job';
+export * from './mediaInput';
+export * from './mediaItem';
+export * from './uploadUrlRequest';
+export * from './uploadUrlResponse';
+export * from './uploadUrlResponseMetadata';
