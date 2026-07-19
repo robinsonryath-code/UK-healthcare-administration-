@@ -253,7 +253,7 @@ export default function Home() {
                 <a href="#whatsapp" className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
                   <FaWhatsapp className="w-6 h-6" />
                 </a>
-                <a href="#telegram" className="w-12 h-12 rounded-full bg-[#0088cc] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                <a href="https://t.me/giantDigitalcenter" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-[#0088cc] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
                   <FaTelegram className="w-6 h-6" />
                 </a>
               </div>

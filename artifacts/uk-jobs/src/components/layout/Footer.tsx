@@ -24,7 +24,7 @@ export function Footer() {
               <a href="#whatsapp" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="WhatsApp">
                 <FaWhatsapp className="w-5 h-5" />
               </a>
-              <a href="#telegram" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Telegram">
+              <a href="https://t.me/giantDigitalcenter" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Telegram">
                 <FaTelegram className="w-5 h-5" />
               </a>
               <a href="https://www.instagram.com/robinsonryath?igsh=ZmVsM295OW9udjgz" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Instagram">
