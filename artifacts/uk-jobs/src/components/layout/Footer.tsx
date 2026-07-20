@@ -112,9 +112,12 @@ export function Footer() {
               </div>
               <div className="flex items-start gap-3 text-sm text-white/60">
                 <Mail className="w-4 h-4 mt-0.5 text-secondary shrink-0" />
-                <a href="mailto:hello@ukagencyrecruitment.com" className="hover:text-secondary transition-colors break-all">
-                  hello@ukagencyrecruitment.com
-                </a>
+                <div>
+                  <a href="mailto:ukagencyrecruitment@gmail.com" className="hover:text-secondary transition-colors break-all block">
+                    ukagencyrecruitment@gmail.com
+                  </a>
+                  <span className="text-white/35 text-xs">Send your CV here</span>
+                </div>
               </div>
               <div className="flex items-start gap-3 text-sm text-white/60">
                 <FaWhatsapp className="w-4 h-4 mt-0.5 text-[#25D366] shrink-0" />
