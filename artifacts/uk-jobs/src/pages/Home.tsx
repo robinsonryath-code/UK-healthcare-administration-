@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useListJobs, getListJobsQueryKey } from "@workspace/api-client-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { FaWhatsapp, FaTelegram } from "react-icons/fa";
+import { FaWhatsapp, FaTelegram, FaXTwitter } from "react-icons/fa6";
 
 const CATEGORIES = [
   { name: "Doctors & GPs", description: "Salaried GPs, consultants, specialty doctors and registrars.", icon: Stethoscope, gradient: "from-blue-500 to-blue-700", light: "bg-blue-50 text-blue-700" },
@@ -118,6 +118,9 @@ export default function Home() {
                 </a>
                 <a href="https://t.me/giantDigitalcenter" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#0088cc] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
                   <FaTelegram className="w-4 h-4" />
+                </a>
+                <a href="https://x.com/RobinsonRyath" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                  <FaXTwitter className="w-4 h-4" />
                 </a>
               </div>
             </div>
@@ -453,6 +456,9 @@ export default function Home() {
               </a>
               <a href="https://t.me/giantDigitalcenter" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0088cc] text-white text-sm font-semibold hover:scale-105 transition-transform shadow-lg">
                 <FaTelegram className="w-5 h-5" /> Telegram
+              </a>
+              <a href="https://x.com/RobinsonRyath" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-black text-white text-sm font-semibold hover:scale-105 transition-transform shadow-lg">
+                <FaXTwitter className="w-5 h-5" /> X / Twitter
               </a>
             </div>
           </div>

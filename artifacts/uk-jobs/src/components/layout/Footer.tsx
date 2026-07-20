@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { FaWhatsapp, FaTelegram, FaInstagram, FaFacebook } from "react-icons/fa";
+import { FaWhatsapp, FaTelegram, FaInstagram, FaFacebook, FaXTwitter } from "react-icons/fa6";
 import { MapPin, Mail, ExternalLink } from "lucide-react";
 
 export function Footer() {
@@ -26,6 +26,7 @@ export function Footer() {
     { href: "https://t.me/giantDigitalcenter", icon: FaTelegram, label: "Telegram", color: "hover:bg-[#0088cc]" },
     { href: "https://www.instagram.com/robinsonryath?igsh=ZmVsM295OW9udjgz", icon: FaInstagram, label: "Instagram", color: "hover:bg-[#E1306C]" },
     { href: "https://www.facebook.com/photo.php?fbid=122100608984880994&set=a.122100609008880994&type=3&mibextid=rS40aB7S9Ucbxw6v", icon: FaFacebook, label: "Facebook", color: "hover:bg-[#1877F2]" },
+    { href: "https://x.com/RobinsonRyath", icon: FaXTwitter, label: "X / Twitter", color: "hover:bg-black" },
   ];
 
   return (
