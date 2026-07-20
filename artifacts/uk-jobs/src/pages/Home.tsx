@@ -339,7 +339,7 @@ export default function Home() {
 
               <div className="flex items-center gap-4 sm:ml-4">
                 <span className="text-white/80 text-sm font-medium">Or reach us on:</span>
-                <a href="#whatsapp" className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                <a href="https://whatsapp.com/channel/0029VbDtECoDTkK6vZO1an2l" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
                   <FaWhatsapp className="w-6 h-6" />
                 </a>
                 <a href="https://t.me/giantDigitalcenter" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-[#0088cc] text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">

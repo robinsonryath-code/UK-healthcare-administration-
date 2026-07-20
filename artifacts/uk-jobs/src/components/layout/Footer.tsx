@@ -21,7 +21,7 @@ export function Footer() {
               Guiding international healthcare professionals to fulfilling careers in the United Kingdom. We handle the placement, the visa sponsorship, and the transition.
             </p>
             <div className="flex gap-4 pt-2">
-              <a href="#whatsapp" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="WhatsApp">
+              <a href="https://whatsapp.com/channel/0029VbDtECoDTkK6vZO1an2l" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="WhatsApp">
                 <FaWhatsapp className="w-5 h-5" />
               </a>
               <a href="https://t.me/giantDigitalcenter" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-secondary-foreground transition-colors" aria-label="Telegram">
