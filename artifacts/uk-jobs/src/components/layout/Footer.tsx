@@ -113,8 +113,8 @@ export function Footer() {
               <div className="flex items-start gap-3 text-sm text-white/60">
                 <Mail className="w-4 h-4 mt-0.5 text-secondary shrink-0" />
                 <div>
-                  <a href="mailto:ukagencyrecruitment@gmail.com" className="hover:text-secondary transition-colors break-all block">
-                    ukagencyrecruitment@gmail.com
+                  <a href="mailto:ukagencyrecruitmentcvs@gmail.com" className="hover:text-secondary transition-colors break-all block">
+                    ukagencyrecruitmentcvs@gmail.com
                   </a>
                   <span className="text-white/35 text-xs">Send your CV here</span>
                 </div>

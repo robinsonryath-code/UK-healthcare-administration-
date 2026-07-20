@@ -3,7 +3,7 @@ import { ShieldCheck, MapPin, CheckCircle2, Mail, Copy, ExternalLink } from "luc
 import { FaWhatsapp, FaTelegram } from "react-icons/fa6";
 import { useState } from "react";
 
-const CV_EMAIL = "ukagencyrecruitment@gmail.com";
+const CV_EMAIL = "ukagencyrecruitmentcvs@gmail.com";
 
 function EmailCopyButton() {
   const [copied, setCopied] = useState(false);
